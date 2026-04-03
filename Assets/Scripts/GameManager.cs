@@ -34,6 +34,7 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+        scoreText.text = "Score: " + score;
         StartGame();
     }
 
@@ -42,9 +43,28 @@ public class GameManager : MonoBehaviour
         StartCoroutine(SpawnTargets());
     }
 
+    /* public void UpdateScore(int score)
+     {
+         this.score = this.score + score;
+         scoreText.text = "Score: " + this.score;
+
+     }*/
+
+    public void UpdateScore(int s)
+    {
+        score += s;
+        scoreText.text = "Score: " + score;
+    }
+
     IEnumerator SpawnTargets()
     {
-        yield return null;
+        while (true)
+        {
+            int idx = Random.Range(0, targets.Count);
+            var prefab = targets[idx];
+            Instantiate(prefab);
+            yield return new WaitForSeconds(1f);
+        }
     }
 }
 
